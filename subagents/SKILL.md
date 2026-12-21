@@ -25,7 +25,7 @@ in its own context, and only its answer comes back.
 
 Choose before you write the brief.
 
-- **Short — memory.** A fact, a count, a list of IDs, a verdict, a few
+- **Short — memory.** A fact, a count, a short list, a verdict, a few
   quotes: role `explore`. The brief says what to answer and a limit (at
   most about 30 lines). No file.
 - **Long — disk.** An extract, the requirements of a chapter, a conversion
@@ -44,7 +44,7 @@ A child knows only its brief. Each one names:
 1. The sources: exact paths, and pages or sections when it is not the whole file.
 2. The question, or what to extract, in full.
 3. Where the result goes: "answer in at most N lines" or "write `<path>`".
-4. The language to write in. IDs, numbers, and quotes stay as the source has them, with the page or the line.
+4. The language to write in. Numbers and quotes stay as the source has them, with the page or the line.
 5. For a file: write it in the first few steps, extend it with `edit`, and end with "Still to extract:" if it stops early.
 
 A child has 28 tool steps. One job is about 20 pages of a PDF, or one chapter.

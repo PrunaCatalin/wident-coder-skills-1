@@ -78,15 +78,16 @@ job on the same file, never restarted from the beginning.
 
 **Notes → `analysis/notes/<document>.md`.** One row per checkable statement
 (a must, a limit, a value, a rule, a deadline). Two obligations in one
-sentence are two rows. Search the document's own identifiers and the
-obligation words of its language first, then skim the rest.
+sentence are two rows. Search the obligation words of its language first,
+then skim the rest. Do not invent a code for a row. The quote, the file,
+and the page are the reference. If the document already numbers a line,
+that number stays inside the quote.
 
-| ID | Topic | Requirement (exact quote) | Source | Type |
-| --- | --- | --- | --- | --- |
-| D1-001 | authentication | "Users must log in with 2FA." | spec.pdf [page 4] | functional |
+| Topic | Requirement (exact quote) | Source | Type |
+| --- | --- | --- | --- |
+| authentication | "Users must log in with a second factor." | spec.pdf [page 4] | functional |
 
-ID is `D<document number>-<n>`. The same topic uses the same word in every
-file.
+The same topic uses the same word in every file.
 
 **Findings → `analysis/findings.md`.** Work from the notes. For each topic,
 look for a contradiction, an indirect conflict, a gap, a duplicate, an
@@ -109,7 +110,7 @@ one line per topic it deals with, with pages.
 
 **Reference, for those topics → `analysis/reference.md`.** Search the
 reference for the terms and values of the scope. Write the requirements that
-concern them, each with an ID, an exact quote, and its source. Where an
+concern them, each with an exact quote and its source. Where an
 agreed later document changes the reference, quote both. Leave the rest of
 the reference unread. Start the per-document checks as soon as the first
 document's topics are in `analysis/reference.md`.
@@ -121,9 +122,9 @@ parts:
 1. What it covers: document, version, pages, topics.
 2. Checks, one row per requirement:
 
-| Req. | Requirement (quote) | Reference source | What the document says (quote) | Page | Verdict | Why |
-| --- | --- | --- | --- | --- | --- | --- |
-| C1-042 | "…" | spec.docx line 88 | "…" | [page 12] | Partial | … |
+| Requirement (quote) | Reference source | What the document says (quote) | Page | Verdict | Why |
+| --- | --- | --- | --- | --- | --- |
+| "…" | spec.docx [page 3] | "…" | [page 12] | Partial | … |
 
 Verdicts, always these four, in the language of the report: **Respects**,
 **Partial**, **Does not respect**, **Not covered**. "Does not respect"
@@ -154,12 +155,12 @@ you answer.
 ## Last step
 
 Call `document` with action `check` on `analysis`. It lists quotes no
-document holds, words in another script or language, broken table rows, IDs
-nothing defines, and negative verdicts without quotes. Fix each one and run
-it again. Put what is left under what could not be checked.
+document holds, words in another script or language, broken table rows,
+and negative verdicts without quotes. Fix each one and run it again. Put
+what is left under what could not be checked.
 
 A new document built from the requirements (a consolidated spec, stories,
-questions) also goes into `analysis/`, and each point names the IDs it
-comes from. What is not in the documents is marked "(proposal)".
+questions) also goes into `analysis/`, and each point names the file and
+page it comes from. What is not in the documents is marked "(proposal)".
 
 For a Word file, a PDF, or an HTML page someone can search, load `document-export`.
